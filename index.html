@@ -9,6 +9,7 @@
 <div class="overlay" id="intro"><div class="card"><div class="eyebrow">JAPAN · HOLIDAY SPECIAL EDITION</div><h1>TOKYO<br><span style="color:#ff5279">WINTER</span><br>NIGHTS</h1><p>Заснеженный Токио в новогоднюю ночь. Управляй детализированным спортивным седаном, лавируй в живом потоке, включай нитро, собирай праздничные бонусы и исследуй сияющие улицы.</p><div class="chips"><span>❄ Динамичный снег</span><span>🎄 Новогодний город</span><span>🚘 3D-машины</span><span>🌃 Неон и отражения</span><span>⚡ Нитро</span><span>📷 2 камеры</span><span>🏁 Общий экран · 2 игрока</span></div><button class="primary" id="start">НАЧАТЬ ЗАЕЗД →</button><div class="small">Общий экран: Игрок 1 — WASD + SPACE · Игрок 2 — стрелки + ENTER · C камера · R заправка</div></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const $=s=>document.querySelector(s),clamp=THREE.MathUtils.clamp;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x091626);scene.fog=new THREE.FogExp2(0x091626,.0027);
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,700);
@@ -48,6 +49,11 @@ const wheels=[];for(const s of [-1,1])for(const z of [-1.48,1.48]){const wheel=n
 const under=new THREE.PointLight(0xff286b,2.5,5);under.position.set(0,.15,.1);g.add(under);g.userData.wheels=wheels;g.scale.setScalar(scale);return g}
 const player=makeCar(0x8c1438,1);player.position.set(0,0,5);scene.add(player);
 const player2=makeCar(0x176f9d,1);player2.position.set(2.8,0,5);player2.visible=true;scene.add(player2);
+// Real Nissan Skyline R34 GT-R model (CC Attribution; creator credit in ASSET_CREDITS.md)
+const r34Loader=new GLTFLoader();
+function fitR34(source){const model=source.clone(true);model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);const size=bounds.getSize(new THREE.Vector3());const center=bounds.getCenter(new THREE.Vector3());const maxWidth=2.2,maxLength=4.8;const scale=Math.min(maxWidth/Math.max(size.x,.001),maxLength/Math.max(size.z,.001),1.8/Math.max(size.y,.001));model.scale.multiplyScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);model.rotation.y=Math.PI;model.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){m.side=THREE.DoubleSide;if(m.map)m.map.colorSpace=THREE.SRGBColorSpace;}}}});return model;}
+function installR34(car){for(const child of car.children)child.visible=false;const model=fitR34(r34LoaderModel);car.add(model);car.userData.realR34=model;}
+let r34LoaderModel=null;r34Loader.load('./02_nissan_skyline_r34_gt-r.glb',gltf=>{r34LoaderModel=gltf.scene;installR34(player);installR34(player2);notify('NISSAN SKYLINE R34 GT-R ЗАГРУЖЕН');},undefined,error=>{console.error('Не удалось загрузить GLB R34:',error);notify('R34 не загрузился — включена запасная модель');});
 // Cockpit: dashboard, instrument cluster and steering wheel visible from the driver's seat
 const dash=addBox(player,1.78,.22,.62,0,.91,-.73,mat(0x101a24,.42,.35));dash.castShadow=true;
 const dashTop=addBox(player,1.72,.055,.58,0,1.035,-.72,mat(0x263746,.3,.25));

@@ -9,7 +9,7 @@
 <div class="overlay" id="intro"><div class="card"><div class="eyebrow">JAPAN · HOLIDAY SPECIAL EDITION</div><h1>TOKYO<br><span style="color:#ff5279">WINTER</span><br>NIGHTS</h1><p>Заснеженный Токио в новогоднюю ночь. Управляй детализированным спортивным седаном, лавируй в живом потоке, включай нитро, собирай праздничные бонусы и исследуй сияющие улицы.</p><div class="chips"><span>❄ Динамичный снег</span><span>🎄 Новогодний город</span><span>🚘 3D-машины</span><span>🌃 Неон и отражения</span><span>⚡ Нитро</span><span>📷 2 камеры</span><span>🏁 Общий экран · 2 игрока</span></div><button class="primary" id="start">НАЧАТЬ ЗАЕЗД →</button><div class="small">Общий экран: Игрок 1 — WASD + SPACE · Игрок 2 — стрелки + ENTER · C камера · R заправка</div></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const $=s=>document.querySelector(s),clamp=THREE.MathUtils.clamp;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x091626);scene.fog=new THREE.FogExp2(0x091626,.0027);
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,700);

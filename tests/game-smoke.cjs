@@ -28,9 +28,8 @@ const assert = require('node:assert/strict');
     assert.ok(p1.started, 'Start button did not start the race');
     assert.ok(p1.player1.speed > 0, 'WASD player did not accelerate');
 
-    await page.evaluate(() => document.getElementById('splitBtn').click());
     const split = await page.evaluate(() => window.__TOKYO_GAME_TEST__.getState());
-    assert.equal(split.splitScreen, true, 'Split-screen mode did not activate');
+    assert.equal(split.splitScreen, true, 'Shared-screen two-player mode should be active by default');
     await page.keyboard.down('w');
     await page.keyboard.down('ArrowUp');
     await page.waitForTimeout(1400);
@@ -39,11 +38,11 @@ const assert = require('node:assert/strict');
     const both = await page.evaluate(() => window.__TOKYO_GAME_TEST__.getState());
     assert.ok(both.player2.speed > 0, 'Arrow-key player did not accelerate');
     assert.ok(both.player1.speed > 0, 'Player 1 stopped unexpectedly');
-    await page.screenshot({ path: 'artifacts/tokyo-split-screen.png', timeout: 90000, animations: 'disabled', caret: 'hide' });
+    await page.screenshot({ path: 'artifacts/tokyo-shared-screen.png', timeout: 90000, animations: 'disabled', caret: 'hide' });
 
     await page.locator('#splitBtn').click();
     const single = await page.evaluate(() => window.__TOKYO_GAME_TEST__.getState());
-    assert.equal(single.splitScreen, false, 'Could not return to single-player mode');
+    assert.equal(single.splitScreen, false, 'Could not disable player 2');
     assert.deepEqual(pageErrors, [], 'Browser JavaScript errors were reported');
     console.log(JSON.stringify({ result: 'PASS', initial, player1: p1.player1, split: both, singlePlayerMode: single.splitScreen }, null, 2));
   } finally {

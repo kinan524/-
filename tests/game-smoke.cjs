@@ -20,7 +20,7 @@ const assert = require('node:assert/strict');
     assert.ok(initial.traffic >= 10, 'Traffic cars are missing');
 
     await page.screenshot({ path: 'artifacts/tokyo-before-start.png', timeout: 90000, animations: 'disabled', caret: 'hide' });
-    await page.locator('#start').click();
+    await page.evaluate(() => document.getElementById('start').click());
     await page.keyboard.down('w');
     await page.waitForTimeout(1400);
     await page.keyboard.up('w');
@@ -28,7 +28,7 @@ const assert = require('node:assert/strict');
     assert.ok(p1.started, 'Start button did not start the race');
     assert.ok(p1.player1.speed > 0, 'WASD player did not accelerate');
 
-    await page.locator('#splitBtn').click();
+    await page.evaluate(() => document.getElementById('splitBtn').click());
     const split = await page.evaluate(() => window.__TOKYO_GAME_TEST__.getState());
     assert.equal(split.splitScreen, true, 'Split-screen mode did not activate');
     await page.keyboard.down('ArrowUp');

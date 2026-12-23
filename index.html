@@ -55,7 +55,7 @@ for(let i=0;i<3;i++){const dial=new THREE.Mesh(new THREE.CircleGeometry(.065,20)
 const steering=new THREE.Mesh(new THREE.TorusGeometry(.24,.035,10,32),mats.dark);steering.position.set(0,1.12,-.28);player.add(steering);
 const steeringHub=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.08,16),mats.chrome);steeringHub.rotation.x=Math.PI/2;steeringHub.position.set(0,1.12,-.28);player.add(steeringHub);
 const wheelSpoke1=addBox(player,.035,.43,.045,0,1.12,-.28,mats.chrome);
-const wheelSpoke2=addBox(player,.38,.035,.045,0,1.12,-.28,mats.chrome);
+const wheelSpoke2=addBox(player,.38,.035,.045,0,1.12,-.28,mats.chrome);\nplayer2.add(dash.clone(),dashTop.clone(),instrument.clone(),steering.clone(),steeringHub.clone(),wheelSpoke1.clone(),wheelSpoke2.clone());
 const traffic=[];for(let i=0;i<18;i++){const c=makeCar([0x263b51,0xb7c7d1,0x18202d,0x315e6e,0x8a273b][i%5],.88);c.position.set([-7.1,-3.6,3.6,7.1][i%4],0,-35-i*27);scene.add(c);traffic.push(c)}
 // Snowfall particle field
 const snowCount=2400,snowGeo=new THREE.BufferGeometry(),snowPos=new Float32Array(snowCount*3),snowVel=[];for(let i=0;i<snowCount;i++){snowPos[i*3]=(Math.random()-.5)*95;snowPos[i*3+1]=Math.random()*38;snowPos[i*3+2]=-Math.random()*260+35;snowVel.push(.5+Math.random()*1.5)}snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xe6f7ff,size:.095,transparent:true,opacity:.85,sizeAttenuation:true}));scene.add(snow);

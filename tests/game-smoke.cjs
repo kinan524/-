@@ -19,7 +19,7 @@ const assert = require('node:assert/strict');
     assert.ok(initial.buildings >= 20, 'City buildings are missing');
     assert.ok(initial.traffic >= 10, 'Traffic cars are missing');
 
-    await page.screenshot({ path: 'artifacts/tokyo-before-start.png' });
+    await page.screenshot({ path: 'artifacts/tokyo-before-start.png', timeout: 90000, animations: 'disabled', caret: 'hide' });
     await page.locator('#start').click();
     await page.keyboard.down('w');
     await page.waitForTimeout(1400);
@@ -37,7 +37,7 @@ const assert = require('node:assert/strict');
     const both = await page.evaluate(() => window.__TOKYO_GAME_TEST__.getState());
     assert.ok(both.player2.speed > 0, 'Arrow-key player did not accelerate');
     assert.ok(both.player1.speed > 0, 'Player 1 stopped unexpectedly');
-    await page.screenshot({ path: 'artifacts/tokyo-split-screen.png' });
+    await page.screenshot({ path: 'artifacts/tokyo-split-screen.png', timeout: 90000, animations: 'disabled', caret: 'hide' });
 
     await page.locator('#splitBtn').click();
     const single = await page.evaluate(() => window.__TOKYO_GAME_TEST__.getState());
